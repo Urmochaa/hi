@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, You.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#fff7fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+transition:0.8s;
+}
+
+.card{
+width:90%;
+max-width:600px;
+text-align:center;
+padding:40px;
+background:white;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+animation:fade 1s;
+}
+
+h1{
+font-size:38px;
+color:#ff5c93;
+margin-bottom:25px;
+}
+
+p{
+font-size:22px;
+color:#555;
+min-height:90px;
+line-height:1.6;
+}
+
+button{
+margin-top:35px;
+padding:14px 35px;
+font-size:17px;
+border:none;
+border-radius:50px;
+background:#ff8db6;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff6da6;
+}
+
+#heart{
+font-size:55px;
+display:none;
+animation:pop .8s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.15);}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.confetti{
+position:absolute;
+font-size:22px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 id="title">🤍</h1>
+
+<p id="text">Hey, you.</p>
+
+<div id="heart">❤️</div>
+
+<button onclick="next()">Click Me</button>
+
+</div>
+
+<script>
+
+const pages=[
+
+"Hi.<br><br>Thanks for clicking.",
+
+"I've been wanting to tell you something...",
+
+
+"But every time I tried...",
+
+
+"I got nervous.",
+
+
+"So...",
+
+
+"I thought this would be easier.",
+
+
+"Talking to you somehow became my favorite part of the day.",
+
+
+"Your smile.<br>Your laugh.<br>Your random messages.",
+
+
+"You probably don't even realize...",
+
+
+"How special you are.",
+
+
+"Because...",
+
+
+"<span style='font-size:42px;font-weight:600;color:#ff4f8b;'>I like you.</span>",
+
+
+"I don't expect anything.",
+
+
+"I just wanted to be honest about how I feel.",
+
+
+"Thank you for reading until the end. 🤍<br><br>I hope this made you smile.",
+
+
+"<b>— From someone who really likes you. 🌷</b>"
+
+];
+
+let current=-1;
+
+function next(){
+
+current++;
+
+if(current<pages.length){
+
+document.getElementById("text").innerHTML=pages[current];
+
+if(current==11){
+
+document.body.style.background="#ffe4ef";
+document.getElementById("heart").style.display="block";
+confetti();
+
+}
+
+if(current==pages.length-1){
+
+document.querySelector("button").innerHTML="Finish";
+
+}
+
+}else{
+
+document.querySelector(".card").innerHTML=
+
+"<h1>❤️</h1><br><p>Have a wonderful day.</p>";
+
+}
+
+}
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.innerHTML=Math.random()>0.5?"💗":"🤍";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
